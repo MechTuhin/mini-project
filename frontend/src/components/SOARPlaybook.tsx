@@ -95,7 +95,7 @@ export const SOARPlaybook: React.FC<SOARPlaybookProps> = ({ report }) => {
   };
 
   return (
-    <div className="glass-card rounded-xl border border-soc-danger/60 p-6 space-y-6 shadow-2xl relative overflow-hidden bg-gradient-to-b from-soc-surface via-soc-card to-soc-bg">
+    <div className="glass-card rounded-2xl border border-red-400/35 p-6 space-y-6 relative overflow-hidden">
       {/* Alert Glow Header Banner */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-xl bg-soc-danger/10 border border-soc-danger/40 shadow-soc-danger-glow/30">
         <div className="flex items-start space-x-3.5">

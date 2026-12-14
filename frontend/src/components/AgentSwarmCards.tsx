@@ -145,12 +145,12 @@ export const AgentSwarmCards: React.FC<AgentSwarmCardsProps> = ({
           return (
             <div
               key={config.key}
-              className={`glass-card rounded-xl border flex flex-col justify-between transition-all duration-300 shadow-xl ${
+              className={`glass-card glass-card-hover rounded-2xl border flex flex-col justify-between ${
                 isAnalyzing
-                  ? 'border-soc-accent shadow-soc-glow/30 ring-1 ring-soc-accent/40'
+                  ? 'border-[#7CE8DF]/60 ring-1 ring-[#7CE8DF]/40'
                   : finding?.is_malicious
-                  ? 'border-soc-danger/50'
-                  : 'border-soc-border'
+                  ? 'border-red-400/40'
+                  : 'border-white/15'
               }`}
             >
               {/* Card Header */}

@@ -129,25 +129,25 @@ export const Integrations: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#0B0E11] text-[#ECEBE4] px-6 sm:px-14 lg:px-24 pt-12 pb-28">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div className="min-h-screen w-full text-[#ECEBE4] px-6 sm:px-14 lg:px-24 pt-12 pb-28 animate-fade-up">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* ── LEFT COLUMN: EDITORIAL CONDUIT COMPOSER ── */}
-        <div className="lg:col-span-5 space-y-8">
+        <div className="lg:col-span-5 space-y-6">
           <div>
-            <div className="flex items-center gap-2.5 text-xs font-mono text-[#48B9AD] mb-3">
+            <div className="inline-flex items-center gap-2.5 text-xs font-mono text-[#7CE8DF] px-3 py-1 rounded-full glass-surface mb-4">
               <span className="w-2 h-2 rounded-full bg-[#48B9AD] animate-pulse" />
               <span>3 ACTIVE TELEMETRY CONDUITS</span>
             </div>
             <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#ECEBE4]">
               Data Sources
             </h1>
-            <p className="text-sm text-[#8E9B99] mt-3 leading-relaxed">
+            <p className="text-sm text-[#94A3B8] mt-3 leading-relaxed">
               Direct ingestion pipelines feeding the multi-agent swarm—mail traps, edge syslogs, and NIST vulnerability vectors.
             </p>
           </div>
 
-          {/* Minimal Conduit Switcher */}
-          <div className="flex items-center gap-2 border-y border-white/10 py-3">
+          {/* Glass Conduit Switcher */}
+          <div className="floating-glass rounded-full p-1.5 inline-flex flex-wrap items-center gap-1">
             {[
               { id: 'imap', label: 'IMAP Trap', icon: Mail },
               { id: 'syslog', label: 'Syslog Stream', icon: FileText },
@@ -162,10 +162,10 @@ export const Integrations: React.FC = () => {
                     cyberAudio.tactileClick();
                     setActiveConduit(item.id as any);
                   }}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                  className={`btn-glass flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#ECEBE4] text-[#0B0E11] font-semibold'
-                      : 'text-[#8E9B99] hover:text-[#ECEBE4] hover:bg-white/5'
+                      ? 'bg-white/90 text-[#0f172a] font-semibold shadow-[0_4px_16px_rgba(124,232,223,0.22)]'
+                      : 'text-[#C8D0CE] hover:text-[#ECEBE4] hover:bg-white/10'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -176,130 +176,139 @@ export const Integrations: React.FC = () => {
           </div>
 
           {/* Active Conduit Composer */}
-          {activeConduit === 'imap' && (
-            <div className="space-y-4">
-              <div>
-                <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">SENDER ADDRESS</label>
-                <input
-                  value={emailSender}
-                  onChange={(e) => setEmailSender(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#101418] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">SUBJECT LINE</label>
-                <input
-                  value={emailSubject}
-                  onChange={(e) => setEmailSubject(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#101418] border border-white/10 text-xs text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">PAYLOAD EXCERPT</label>
-                <textarea
-                  rows={3}
-                  value={emailBody}
-                  onChange={(e) => setEmailBody(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#101418] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
-                />
-              </div>
-              <button
-                onClick={handleInjectEmail}
-                disabled={loadingEmail}
-                className="w-full py-3 rounded-full bg-[#48B9AD] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
-              >
-                {loadingEmail ? <RotateCw className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-                <span>{loadingEmail ? 'Polling IMAP...' : 'Poll & Inject Phishing Envelope'}</span>
-              </button>
-            </div>
-          )}
-
-          {activeConduit === 'syslog' && (
-            <div className="space-y-4">
-              <div>
-                <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">EDGE PROXY SYSLOG BUFFER</label>
-                <textarea
-                  rows={4}
-                  value={logLine}
-                  onChange={(e) => setLogLine(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#101418] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
-                />
-              </div>
-              <button
-                onClick={handleSimulateBurst}
-                disabled={loadingBurst}
-                className="w-full py-3 rounded-full bg-[#48B9AD] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
-              >
-                <RotateCw className={`w-3.5 h-3.5 ${loadingBurst ? 'animate-spin' : ''}`} />
-                <span>{loadingBurst ? 'Injecting Burst...' : 'Simulate 20-Packet Anomaly Burst'}</span>
-              </button>
-            </div>
-          )}
-
-          {activeConduit === 'nvd' && (
-            <div className="space-y-5">
-              <div className="flex gap-2">
-                <input
-                  value={nvdCveInput}
-                  onChange={(e) => setNvdCveInput(e.target.value)}
-                  placeholder="CVE-YYYY-NNNNN"
-                  className="flex-1 px-4 py-2.5 rounded-full bg-[#101418] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
-                />
+          <div className="glass-surface rounded-3xl p-6">
+            {activeConduit === 'imap' && (
+              <div className="space-y-4 animate-fade-in">
+                <div>
+                  <label className="block text-xs font-mono text-[#94A3B8] mb-1.5">SENDER ADDRESS</label>
+                  <input
+                    value={emailSender}
+                    onChange={(e) => setEmailSender(e.target.value)}
+                    className="glass-input w-full px-3.5 py-2.5 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-mono text-[#94A3B8] mb-1.5">SUBJECT LINE</label>
+                  <input
+                    value={emailSubject}
+                    onChange={(e) => setEmailSubject(e.target.value)}
+                    className="glass-input w-full px-3.5 py-2.5 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-mono text-[#94A3B8] mb-1.5">PAYLOAD EXCERPT</label>
+                  <textarea
+                    rows={3}
+                    value={emailBody}
+                    onChange={(e) => setEmailBody(e.target.value)}
+                    className="glass-input w-full px-3.5 py-2.5 text-xs font-mono"
+                  />
+                </div>
                 <button
-                  onClick={handleQueryNvd}
-                  disabled={nvdQuerying}
-                  className="px-5 py-2.5 rounded-full bg-[#ECEBE4] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs flex items-center gap-2 cursor-pointer"
+                  onClick={handleInjectEmail}
+                  disabled={loadingEmail}
+                  className="btn-glass btn-glass-primary w-full py-3 rounded-2xl font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
-                  <Search className="w-3.5 h-3.5" />
-                  <span>{nvdQuerying ? 'Syncing...' : 'Sync'}</span>
+                  {loadingEmail ? <RotateCw className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+                  <span>{loadingEmail ? 'Polling IMAP...' : 'Poll & Inject Phishing Envelope'}</span>
                 </button>
               </div>
+            )}
 
-              {nvdResult && (
-                <div className="border-t border-white/10 pt-4 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-sm font-semibold text-[#ECEBE4]">{nvdResult.cve_id}</span>
-                    <span className="font-mono text-xs text-[#D75C60]">
-                      CVSS {nvdResult.cvss_score} · {nvdResult.severity}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#C8D0CE] leading-relaxed">{nvdResult.description}</p>
+            {activeConduit === 'syslog' && (
+              <div className="space-y-4 animate-fade-in">
+                <div>
+                  <label className="block text-xs font-mono text-[#94A3B8] mb-1.5">EDGE PROXY SYSLOG BUFFER</label>
+                  <textarea
+                    rows={4}
+                    value={logLine}
+                    onChange={(e) => setLogLine(e.target.value)}
+                    className="glass-input w-full px-3.5 py-2.5 text-xs font-mono"
+                  />
                 </div>
-              )}
-            </div>
-          )}
+                <button
+                  onClick={handleSimulateBurst}
+                  disabled={loadingBurst}
+                  className="btn-glass btn-glass-primary w-full py-3 rounded-2xl font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                >
+                  <RotateCw className={`w-3.5 h-3.5 ${loadingBurst ? 'animate-spin' : ''}`} />
+                  <span>{loadingBurst ? 'Injecting Burst...' : 'Simulate 20-Packet Anomaly Burst'}</span>
+                </button>
+              </div>
+            )}
+
+            {activeConduit === 'nvd' && (
+              <div className="space-y-5 animate-fade-in">
+                <div className="flex gap-2">
+                  <input
+                    value={nvdCveInput}
+                    onChange={(e) => setNvdCveInput(e.target.value)}
+                    placeholder="CVE-YYYY-NNNNN"
+                    className="glass-input flex-1 px-4 py-2.5 !rounded-full text-xs font-mono"
+                  />
+                  <button
+                    onClick={handleQueryNvd}
+                    disabled={nvdQuerying}
+                    className="btn-glass btn-glass-primary px-5 py-2.5 rounded-full font-semibold text-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  >
+                    <Search className="w-3.5 h-3.5" />
+                    <span>{nvdQuerying ? 'Syncing...' : 'Sync'}</span>
+                  </button>
+                </div>
+
+                {nvdResult && (
+                  <div className="glass-surface glass-card-hover rounded-2xl p-4 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-sm font-semibold text-[#ECEBE4]">{nvdResult.cve_id}</span>
+                      <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-red-500/15 border border-red-400/30 text-red-200">
+                        CVSS {nvdResult.cvss_score} · {nvdResult.severity}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#C8D0CE] leading-relaxed">{nvdResult.description}</p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* ── RIGHT COLUMN: LIVE TELEMETRY CHRONOLOGY ── */}
-        <div className="lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-12">
-          <div className="flex items-center justify-between pb-4 border-b border-white/10">
-            <span className="text-xs font-mono tracking-[0.2em] text-[#8E9B99]">
-              LIVE INGESTION CHRONOLOGY
-            </span>
-            <span className="text-xs font-mono text-[#48B9AD]">{activityLogs.length} events</span>
-          </div>
+        <div className="lg:col-span-7">
+          <div className="glass-surface rounded-3xl p-6 sm:p-8">
+            <div className="flex items-center justify-between pb-4 border-b border-white/15">
+              <span className="text-xs font-mono tracking-[0.2em] text-[#94A3B8]">
+                LIVE INGESTION CHRONOLOGY
+              </span>
+              <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/15 text-[#7CE8DF]">
+                {activityLogs.length} events
+              </span>
+            </div>
 
-          <div className="divide-y divide-white/10">
-            {activityLogs.map((entry, idx) => {
-              const levelColor =
-                entry.level === 'CRIT'
-                  ? '#D75C60'
-                  : entry.level === 'WARN'
-                  ? '#D59A54'
-                  : '#48B9AD';
-              return (
-                <div key={idx} className="py-4 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-5">
-                  <span className="font-mono text-xs text-[#5C6A68] shrink-0">{entry.timestamp}</span>
-                  <span
-                    className="font-mono text-[11px] font-semibold shrink-0 w-16"
-                    style={{ color: levelColor }}
+            <div className="divide-y divide-white/10 mt-2">
+              {activityLogs.map((entry, idx) => {
+                const levelColor =
+                  entry.level === 'CRIT'
+                    ? '#D75C60'
+                    : entry.level === 'WARN'
+                    ? '#D59A54'
+                    : '#48B9AD';
+                return (
+                  <div
+                    key={idx}
+                    className="py-4 px-3 rounded-xl hover:bg-white/[0.04] transition-colors flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-5"
                   >
-                    {entry.source}
-                  </span>
-                  <p className="text-sm text-[#C8D0CE] leading-relaxed">{entry.message}</p>
-                </div>
-              );
-            })}
+                    <span className="font-mono text-xs text-[#94A3B8] shrink-0">{entry.timestamp}</span>
+                    <span
+                      className="font-mono text-[11px] font-semibold shrink-0 w-16"
+                      style={{ color: levelColor }}
+                    >
+                      {entry.source}
+                    </span>
+                    <p className="text-sm text-[#C8D0CE] leading-relaxed">{entry.message}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

@@ -37,6 +37,10 @@ export default {
         obsidianMd: '0 12px 32px -6px rgba(0, 0, 0, 0.70)',
         obsidianLg: '0 24px 60px -12px rgba(0, 0, 0, 0.85)',
         tealGlow: '0 0 28px -6px rgba(72, 185, 173, 0.35)',
+        glass: '0 8px 32px rgba(0, 0, 0, 0.18)',
+      },
+      transitionDuration: {
+        '250': '250ms',
       },
     },
   },

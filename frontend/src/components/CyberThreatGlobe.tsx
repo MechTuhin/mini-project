@@ -228,21 +228,21 @@ export const CyberThreatGlobe: React.FC = () => {
   }, [isDragging, rotationSpeed]);
 
   return (
-    <div className="relative w-full h-[560px] bg-[#101316] overflow-hidden flex flex-col justify-between p-6">
+    <div className="relative w-full h-[560px] bg-gradient-to-b from-[#0f172a]/90 to-[#0b1120]/95 overflow-hidden flex flex-col justify-between p-6">
       {/* Top HUD Telemetry */}
-      <div className="flex items-center justify-between z-10 font-sans text-xs border-b border-[#28353D] pb-3">
+      <div className="flex items-center justify-between z-10 font-sans text-xs border-b border-white/15 pb-3">
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-[#D75C60] animate-ping" />
-          <span className="font-semibold text-[#E7E5DE] tracking-tight font-display">
+          <span className="font-semibold text-[#ECEBE4] tracking-tight font-display">
             3D Global Threat Radar
           </span>
-          <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#151B1F] text-[#9BA6A3] border border-[#28353D]">
+          <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.08] text-[#C8D0CE] border border-white/15 backdrop-blur-md">
             2 Active Ballistic Vectors
           </span>
         </div>
-        <div className="font-mono text-[11px] text-[#77968A] hidden sm:flex items-center gap-4">
+        <div className="font-mono text-[11px] text-[#94A3B8] hidden sm:flex items-center gap-4">
           <span>Target Subnet: 192.168.1.0/24</span>
-          <span className="text-[#D75C60] font-semibold">Adversary C2 → Gateway</span>
+          <span className="text-[#FECACA] font-semibold">Adversary C2 → Gateway</span>
         </div>
       </div>
 
@@ -253,23 +253,23 @@ export const CyberThreatGlobe: React.FC = () => {
       />
 
       {/* Bottom HUD Legend */}
-      <div className="flex flex-wrap items-center justify-between gap-4 z-10 font-sans text-xs border-t border-[#28353D] pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-4 z-10 font-sans text-xs border-t border-white/15 pt-3">
         <div className="flex items-center gap-4 font-mono text-[11px]">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#D75C60]" />
-            <span className="text-[#E7E5DE]">198.51.100.44 (C2 Staging)</span>
+            <span className="text-[#ECEBE4]">198.51.100.44 (C2 Staging)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#D59A54]" />
-            <span className="text-[#E7E5DE]">185.220.101.5 (Tor Relay)</span>
+            <span className="text-[#ECEBE4]">185.220.101.5 (Tor Relay)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#48B9AD]" />
-            <span className="text-[#E7E5DE]">192.168.1.105 (Target Edge)</span>
+            <span className="text-[#ECEBE4]">192.168.1.105 (Target Edge)</span>
           </div>
         </div>
 
-        <span className="text-[11px] text-[#657370]">
+        <span className="text-[11px] text-[#94A3B8]">
           Drag to rotate azimuth · Real-time orbital projection
         </span>
       </div>

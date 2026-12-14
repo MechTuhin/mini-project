@@ -83,18 +83,18 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
     emailText.trim() !== '' || logText.trim() !== '' || targetNetwork.trim() !== '';
 
   return (
-    <div className="glass-card rounded-xl border border-soc-border p-6 space-y-6 shadow-2xl">
+    <div className="glass-card rounded-2xl p-6 space-y-6">
       {/* Header and Quick-Load Presets */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-soc-border pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/15 pb-5">
         <div>
-          <div className="flex items-center space-x-2 text-soc-accent font-mono text-xs uppercase tracking-wider mb-1">
+          <div className="flex items-center space-x-2 text-[#7CE8DF] font-mono text-xs uppercase tracking-wider mb-1">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Multi-Vector Telemetry Ingestion</span>
           </div>
-          <h2 className="text-lg font-bold text-slate-100">
+          <h2 className="text-lg font-bold text-[#ECEBE4]">
             Security Event Feed & Threat Surface Input
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#94A3B8]">
             Ingest heterogeneous signals across email, auth logs, and target hosts for LangGraph cross-agent correlation.
           </p>
         </div>
@@ -105,9 +105,9 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
             type="button"
             onClick={handleLoadScenarioA}
             disabled={isLoading}
-            className="flex items-center space-x-2 px-3.5 py-2 rounded-lg bg-soc-danger/10 hover:bg-soc-danger/20 border border-soc-danger/40 text-soc-danger text-xs font-mono font-medium transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-soc-danger-glow/20"
+            className="btn-glass btn-glass-danger flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-mono font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
-            <Zap className="h-3.5 w-3.5 text-soc-danger animate-pulse" />
+            <Zap className="h-3.5 w-3.5 text-red-300 animate-pulse" />
             <span>⚡ Load Scenario A: Coordinated Multi-Stage Attack</span>
           </button>
 
@@ -115,9 +115,9 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
             type="button"
             onClick={handleLoadScenarioB}
             disabled={isLoading}
-            className="flex items-center space-x-2 px-3.5 py-2 rounded-lg bg-soc-success/10 hover:bg-soc-success/20 border border-soc-success/40 text-soc-success text-xs font-mono font-medium transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn-glass btn-glass-success flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-mono font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
-            <Shield className="h-3.5 w-3.5 text-soc-success" />
+            <Shield className="h-3.5 w-3.5 text-emerald-300" />
             <span>🛡️ Load Scenario B: Benign Isolated Traffic</span>
           </button>
 
@@ -127,7 +127,7 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
               onClick={handleClearAll}
               disabled={isLoading}
               title="Clear all telemetry inputs"
-              className="p-2 rounded-lg bg-soc-surface hover:bg-slate-800 border border-soc-border text-slate-400 hover:text-slate-200 text-xs transition duration-200"
+              className="btn-glass btn-glass-secondary p-2 rounded-xl text-[#94A3B8] hover:text-[#ECEBE4] text-xs cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -155,7 +155,7 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
               disabled={isLoading}
               rows={8}
               placeholder="Paste raw email body, headers, or phishing alert lure (e.g., URGENT: verify credentials at http://...)..."
-              className="w-full h-full min-h-[180px] p-3.5 rounded-lg bg-soc-bg border border-soc-border focus:border-soc-accent focus:ring-1 focus:ring-soc-accent outline-none text-xs font-mono text-slate-200 placeholder-slate-600 resize-none terminal-scroll transition duration-200"
+              className="glass-input w-full h-full min-h-[180px] p-3.5 text-xs font-mono resize-none terminal-scroll"
             />
           </div>
           <div className="text-[11px] text-slate-400 flex items-center justify-between font-mono">
@@ -182,7 +182,7 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
               disabled={isLoading}
               rows={8}
               placeholder="Paste auth.log, syslog, or HTTP server access stream (e.g., Failed password for root from 192.168.1.105)..."
-              className="w-full h-full min-h-[180px] p-3.5 rounded-lg bg-soc-bg border border-soc-border focus:border-soc-warning focus:ring-1 focus:ring-soc-warning outline-none text-xs font-mono text-slate-200 placeholder-slate-600 resize-none terminal-scroll transition duration-200"
+              className="glass-input w-full h-full min-h-[180px] p-3.5 text-xs font-mono resize-none terminal-scroll"
             />
           </div>
           <div className="text-[11px] text-slate-400 flex items-center justify-between font-mono">
@@ -209,12 +209,12 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
               onChange={(e) => setTargetNetwork(e.target.value)}
               disabled={isLoading}
               placeholder="Enter Target Host IP or CIDR (e.g., 192.168.1.105)..."
-              className="w-full p-3.5 rounded-lg bg-soc-bg border border-soc-border focus:border-soc-success focus:ring-1 focus:ring-soc-success outline-none text-xs font-mono text-slate-200 placeholder-slate-600 transition duration-200"
+              className="glass-input w-full p-3.5 text-xs font-mono"
             />
 
             {/* Quick Helper Target Suggestions */}
-            <div className="p-3.5 rounded-lg bg-soc-surface border border-soc-border text-xs font-mono space-y-2">
-              <div className="text-[11px] text-slate-400 uppercase tracking-wider">
+            <div className="p-3.5 rounded-2xl bg-white/[0.05] border border-white/15 text-xs font-mono space-y-2 backdrop-blur-md">
+              <div className="text-[11px] text-[#94A3B8] uppercase tracking-wider">
                 Preset Network Targets:
               </div>
               <div className="flex flex-wrap gap-2">
@@ -222,7 +222,7 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
                   type="button"
                   onClick={() => setTargetNetwork('192.168.1.105')}
                   disabled={isLoading}
-                  className="px-2 py-1 rounded bg-soc-bg hover:bg-slate-800 border border-soc-border text-slate-300 text-[11px] font-mono hover:text-soc-accent transition"
+                  className="btn-glass btn-glass-secondary px-2.5 py-1 rounded-lg text-[11px] font-mono cursor-pointer"
                 >
                   192.168.1.105 (Pivot IP)
                 </button>
@@ -230,7 +230,7 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
                   type="button"
                   onClick={() => setTargetNetwork('10.0.0.1')}
                   disabled={isLoading}
-                  className="px-2 py-1 rounded bg-soc-bg hover:bg-slate-800 border border-soc-border text-slate-300 text-[11px] font-mono hover:text-soc-success transition"
+                  className="btn-glass btn-glass-secondary px-2.5 py-1 rounded-lg text-[11px] font-mono cursor-pointer"
                 >
                   10.0.0.1 (Internal Gateway)
                 </button>
@@ -265,16 +265,16 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
           type="button"
           onClick={onExecute}
           disabled={isLoading || !isPayloadProvided}
-          className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-soc-accent via-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-bold text-sm tracking-wide shadow-lg shadow-sky-500/25 transition duration-200 flex items-center justify-center space-x-2.5 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
+          className="btn-glass btn-glass-primary w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm tracking-wide flex items-center justify-center space-x-2.5 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
           {isLoading ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin text-slate-950" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#7CE8DF]" />
               <span>Orchestrating Agent Swarm...</span>
             </>
           ) : (
             <>
-              <Play className="h-4 w-4 fill-slate-950 text-slate-950" />
+              <Play className="h-4 w-4 fill-current" />
               <span>🚀 Execute Multi-Agent SOC Investigation</span>
             </>
           )}

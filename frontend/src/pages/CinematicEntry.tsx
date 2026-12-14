@@ -138,20 +138,20 @@ export default function CinematicEntry() {
       {/* Minimal Floating Top Bar (Wordmark + Skip) */}
       <header className="fixed top-0 left-0 right-0 z-40 px-6 sm:px-10 py-6 flex items-center justify-between pointer-events-none">
         <div className="flex items-center gap-3 pointer-events-auto">
-          <div className="w-8 h-8 rounded-full border border-white/15 bg-[#0B0E11]/70 backdrop-blur-md flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full border border-white/20 bg-white/[0.08] backdrop-blur-xl flex items-center justify-center shadow-[0_4px_16px_rgba(0,0,0,0.2)]">
             <Shield className="w-4 h-4 text-[#7CE8DF]" />
           </div>
           <span className="font-display font-semibold tracking-[0.18em] text-xs text-[#ECEBE4]">
             SENTINEL
           </span>
-          <span className="hidden sm:inline-block text-xs text-[#8E9B99] font-mono pl-2 border-l border-white/10">
+          <span className="hidden sm:inline-block text-xs text-[#94A3B8] font-mono pl-2 border-l border-white/15">
             {CHAPTERS[activeChapter].num} / 05
           </span>
         </div>
 
         <button
           onClick={() => enterApp('/overview')}
-          className="pointer-events-auto group flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#101418]/80 hover:bg-[#151B20] border border-white/15 hover:border-[#48B9AD]/60 backdrop-blur-xl text-xs font-medium text-[#ECEBE4] transition-all cursor-pointer"
+          className="btn-glass btn-glass-secondary pointer-events-auto group flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-medium text-[#ECEBE4] cursor-pointer"
         >
           <span>Enter Platform</span>
           <ArrowRight className="w-3.5 h-3.5 text-[#7CE8DF] group-hover:translate-x-0.5 transition-transform" />
@@ -247,8 +247,8 @@ export default function CinematicEntry() {
               {CHAPTERS[2].subtitle}
             </p>
 
-            {/* Interactive Agent Selector (Editorial List, Not Cards) */}
-            <div className="border-t border-white/10">
+            {/* Interactive Agent Selector */}
+            <div className="glass-surface rounded-2xl p-2 space-y-1">
               {AGENT_PREVIEW.map((agent, i) => {
                 const Icon = agent.icon;
                 const active = selectedAgent === i;
@@ -259,8 +259,10 @@ export default function CinematicEntry() {
                       cyberAudio.tactileClick();
                       setSelectedAgent(i);
                     }}
-                    className={`w-full flex items-center justify-between py-3.5 border-b border-white/10 text-left transition-all cursor-pointer ${
-                      active ? 'opacity-100' : 'opacity-55 hover:opacity-85'
+                    className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-left transition-all duration-250 cursor-pointer ${
+                      active
+                        ? 'bg-white/10 border border-white/20 opacity-100 shadow-[0_4px_16px_rgba(0,0,0,0.18)]'
+                        : 'border border-transparent opacity-60 hover:opacity-90 hover:bg-white/[0.04]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -269,7 +271,7 @@ export default function CinematicEntry() {
                         {agent.name}
                       </span>
                     </div>
-                    <span className="text-xs text-[#8E9B99] hidden sm:inline">
+                    <span className="text-xs text-[#94A3B8] hidden sm:inline">
                       {agent.role}
                     </span>
                   </button>
@@ -324,14 +326,14 @@ export default function CinematicEntry() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <button
                 onClick={() => enterApp('/investigate')}
-                className="group flex items-center gap-3 px-7 py-3.5 rounded-full bg-[#ECEBE4] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-sm transition-all cursor-pointer shadow-tealGlow"
+                className="btn-glass btn-glass-primary group flex items-center gap-3 px-7 py-3.5 rounded-full font-semibold text-sm cursor-pointer"
               >
                 <span>Open Spatial Investigation</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
               <button
                 onClick={() => enterApp('/overview')}
-                className="px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-[#ECEBE4] font-medium text-sm transition-all cursor-pointer backdrop-blur-md"
+                className="btn-glass btn-glass-secondary px-7 py-3.5 rounded-full font-medium text-sm cursor-pointer"
               >
                 Security Overview
               </button>
