@@ -41,31 +41,31 @@ import cyberAudio from '../utils/CyberSoundEngine';
 // ── Obsidian Intelligence Custom ReactFlow Nodes ──────────────────────────────
 
 const VectorNode = ({ data }: { data: any }) => (
-  <div className="px-4 py-3.5 rounded-xl border border-[#D59A54]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#D59A54] transition-all">
+  <div className="px-4 py-3.5 rounded-2xl glass-modal glass-card-hover border-[#D59A54]/45 text-[#ECEBE4] min-w-[260px] hover:border-[#D59A54]">
     <Handle type="target" position={Position.Top} className="!bg-[#D59A54] !w-2.5 !h-2.5 !border-0" />
-    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
-      <div className="p-1.5 rounded-lg bg-[#D59A54]/15 text-[#D59A54]">
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-white/15 mb-2.5">
+      <div className="p-1.5 rounded-xl bg-[#D59A54]/15 border border-[#D59A54]/30 text-[#D59A54]">
         <Mail className="w-4 h-4" />
       </div>
       <div>
         <span className="text-[10px] font-mono text-[#D59A54] font-semibold tracking-wider block">
           INGRESS VECTOR
         </span>
-        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'Spearphishing Email'}</span>
+        <span className="text-xs font-bold text-[#ECEBE4] font-display">{data.label || 'Spearphishing Email'}</span>
       </div>
     </div>
-    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+    <div className="text-[11px] font-mono text-[#94A3B8] space-y-1.5">
       <div className="flex justify-between">
-        <span className="text-[#657370]">Domain:</span>
-        <span className="text-[#E7E5DE] truncate max-w-[160px]">{data.domain || 'legit-payroll.com'}</span>
+        <span className="text-[#94A3B8]/80">Domain:</span>
+        <span className="text-[#ECEBE4] truncate max-w-[160px]">{data.domain || 'legit-payroll.com'}</span>
       </div>
       <div className="flex justify-between">
-        <span className="text-[#657370]">Payload:</span>
+        <span className="text-[#94A3B8]/80">Payload:</span>
         <span className="text-[#D59A54] truncate max-w-[160px]">{data.payload || 'payroll_q3.xlsm'}</span>
       </div>
-      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
-        <span className="text-[#657370]">Agent:</span>
-        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      <div className="flex justify-between pt-1.5 border-t border-white/10">
+        <span className="text-[#94A3B8]/80">Agent:</span>
+        <span className="text-[#7CE8DF] font-semibold">{data.agent}</span>
       </div>
     </div>
     <Handle type="source" position={Position.Bottom} className="!bg-[#D59A54] !w-2.5 !h-2.5 !border-0" />
@@ -73,31 +73,31 @@ const VectorNode = ({ data }: { data: any }) => (
 );
 
 const ThreatActorNode = ({ data }: { data: any }) => (
-  <div className="px-4 py-3.5 rounded-xl border border-[#D75C60]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#D75C60] transition-all">
+  <div className="px-4 py-3.5 rounded-2xl glass-modal glass-card-hover border-[#D75C60]/45 text-[#ECEBE4] min-w-[260px] hover:border-[#D75C60]">
     <Handle type="target" position={Position.Top} className="!bg-[#D75C60] !w-2.5 !h-2.5 !border-0" />
-    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
-      <div className="p-1.5 rounded-lg bg-[#D75C60]/15 text-[#D75C60]">
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-white/15 mb-2.5">
+      <div className="p-1.5 rounded-xl bg-[#D75C60]/15 border border-[#D75C60]/30 text-[#FECACA]">
         <Zap className="w-4 h-4" />
       </div>
       <div>
-        <span className="text-[10px] font-mono text-[#D75C60] font-semibold tracking-wider block">
+        <span className="text-[10px] font-mono text-[#FECACA] font-semibold tracking-wider block">
           ADVERSARY C2 INFRASTRUCTURE
         </span>
-        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'Staging C2 Server'}</span>
+        <span className="text-xs font-bold text-[#ECEBE4] font-display">{data.label || 'Staging C2 Server'}</span>
       </div>
     </div>
-    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+    <div className="text-[11px] font-mono text-[#94A3B8] space-y-1.5">
       <div className="flex justify-between">
-        <span className="text-[#657370]">C2 Host:</span>
-        <span className="text-[#D75C60] font-bold">{data.ip || '198.51.100.44'}</span>
+        <span className="text-[#94A3B8]/80">C2 Host:</span>
+        <span className="text-[#FECACA] font-bold">{data.ip || '198.51.100.44'}</span>
       </div>
       <div className="flex justify-between">
-        <span className="text-[#657370]">Target:</span>
-        <span className="text-[#E7E5DE]">{data.target || '192.168.1.105'}</span>
+        <span className="text-[#94A3B8]/80">Target:</span>
+        <span className="text-[#ECEBE4]">{data.target || '192.168.1.105'}</span>
       </div>
-      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
-        <span className="text-[#657370]">Agent:</span>
-        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      <div className="flex justify-between pt-1.5 border-t border-white/10">
+        <span className="text-[#94A3B8]/80">Agent:</span>
+        <span className="text-[#7CE8DF] font-semibold">{data.agent}</span>
       </div>
     </div>
     <Handle type="source" position={Position.Bottom} className="!bg-[#D75C60] !w-2.5 !h-2.5 !border-0" />
@@ -105,31 +105,31 @@ const ThreatActorNode = ({ data }: { data: any }) => (
 );
 
 const CveNode = ({ data }: { data: any }) => (
-  <div className="px-4 py-3.5 rounded-xl border border-[#77968A]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#77968A] transition-all">
+  <div className="px-4 py-3.5 rounded-2xl glass-modal glass-card-hover border-[#77968A]/45 text-[#ECEBE4] min-w-[260px] hover:border-[#7CE8DF]/60">
     <Handle type="target" position={Position.Top} className="!bg-[#77968A] !w-2.5 !h-2.5 !border-0" />
-    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
-      <div className="p-1.5 rounded-lg bg-[#77968A]/15 text-[#77968A]">
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-white/15 mb-2.5">
+      <div className="p-1.5 rounded-xl bg-[#77968A]/15 border border-[#77968A]/30 text-[#7CE8DF]">
         <ShieldAlert className="w-4 h-4" />
       </div>
       <div>
-        <span className="text-[10px] font-mono text-[#77968A] font-semibold tracking-wider block">
+        <span className="text-[10px] font-mono text-[#7CE8DF] font-semibold tracking-wider block">
           EXPLOITED VULNERABILITY
         </span>
-        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'CVE-2021-41773'}</span>
+        <span className="text-xs font-bold text-[#ECEBE4] font-display">{data.label || 'CVE-2021-41773'}</span>
       </div>
     </div>
-    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+    <div className="text-[11px] font-mono text-[#94A3B8] space-y-1.5">
       <div className="flex justify-between">
-        <span className="text-[#657370]">CVSS 3.1:</span>
-        <span className="text-[#D75C60] font-bold">9.8 Critical</span>
+        <span className="text-[#94A3B8]/80">CVSS 3.1:</span>
+        <span className="text-[#FECACA] font-bold">9.8 Critical</span>
       </div>
       <div className="flex justify-between">
-        <span className="text-[#657370]">Service:</span>
-        <span className="text-[#E7E5DE] truncate max-w-[160px]">{data.service || 'Apache 2.4.49'}</span>
+        <span className="text-[#94A3B8]/80">Service:</span>
+        <span className="text-[#ECEBE4] truncate max-w-[160px]">{data.service || 'Apache 2.4.49'}</span>
       </div>
-      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
-        <span className="text-[#657370]">Agent:</span>
-        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      <div className="flex justify-between pt-1.5 border-t border-white/10">
+        <span className="text-[#94A3B8]/80">Agent:</span>
+        <span className="text-[#7CE8DF] font-semibold">{data.agent}</span>
       </div>
     </div>
     <Handle type="source" position={Position.Bottom} className="!bg-[#77968A] !w-2.5 !h-2.5 !border-0" />
@@ -137,31 +137,31 @@ const CveNode = ({ data }: { data: any }) => (
 );
 
 const HostNode = ({ data }: { data: any }) => (
-  <div className="px-4 py-3.5 rounded-xl border border-[#48B9AD]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#48B9AD] transition-all">
+  <div className="px-4 py-3.5 rounded-2xl glass-modal glass-card-hover border-[#48B9AD]/45 text-[#ECEBE4] min-w-[260px] hover:border-[#7CE8DF]">
     <Handle type="target" position={Position.Top} className="!bg-[#48B9AD] !w-2.5 !h-2.5 !border-0" />
-    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
-      <div className="p-1.5 rounded-lg bg-[#48B9AD]/15 text-[#48B9AD]">
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-white/15 mb-2.5">
+      <div className="p-1.5 rounded-xl bg-[#48B9AD]/15 border border-[#48B9AD]/30 text-[#7CE8DF]">
         <Server className="w-4 h-4" />
       </div>
       <div>
-        <span className="text-[10px] font-mono text-[#48B9AD] font-semibold tracking-wider block">
+        <span className="text-[10px] font-mono text-[#7CE8DF] font-semibold tracking-wider block">
           COMPROMISED HOST
         </span>
-        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'edge-proxy-01'}</span>
+        <span className="text-xs font-bold text-[#ECEBE4] font-display">{data.label || 'edge-proxy-01'}</span>
       </div>
     </div>
-    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+    <div className="text-[11px] font-mono text-[#94A3B8] space-y-1.5">
       <div className="flex justify-between">
-        <span className="text-[#657370]">Internal IP:</span>
-        <span className="text-[#48B9AD] font-bold">{data.ip || '192.168.1.105'}</span>
+        <span className="text-[#94A3B8]/80">Internal IP:</span>
+        <span className="text-[#7CE8DF] font-bold">{data.ip || '192.168.1.105'}</span>
       </div>
       <div className="flex justify-between">
-        <span className="text-[#657370]">Privilege:</span>
-        <span className="text-[#D75C60] font-semibold">Root Injected</span>
+        <span className="text-[#94A3B8]/80">Privilege:</span>
+        <span className="text-[#FECACA] font-semibold">Root Injected</span>
       </div>
-      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
-        <span className="text-[#657370]">Agent:</span>
-        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      <div className="flex justify-between pt-1.5 border-t border-white/10">
+        <span className="text-[#94A3B8]/80">Agent:</span>
+        <span className="text-[#7CE8DF] font-semibold">{data.agent}</span>
       </div>
     </div>
     <Handle type="source" position={Position.Bottom} className="!bg-[#48B9AD] !w-2.5 !h-2.5 !border-0" />
@@ -292,7 +292,7 @@ export default function Topology() {
   };
 
   return (
-    <div className="relative h-screen w-full bg-[#0B0E11] text-[#ECEBE4] overflow-hidden">
+    <div className="relative h-screen w-full text-[#ECEBE4] overflow-hidden animate-fade-in">
       {/* ── FULL-BLEED VISUALIZATION CANVAS ── */}
       <div className="absolute inset-0 w-full h-full">
         {viewMode === 'globe' ? (
@@ -306,14 +306,14 @@ export default function Topology() {
             nodeTypes={nodeTypes}
             onNodeClick={onNodeClick}
             fitView
-            className="bg-[#0B0E11]"
+            className="bg-transparent"
           >
-            <Background color="#1E2830" gap={32} size={1} style={{ opacity: 0.65 }} />
+            <Background color="rgba(255,255,255,0.12)" gap={32} size={1} style={{ opacity: 0.55 }} />
             <Controls className="!bottom-24 !left-6" />
             <MiniMap
               nodeColor="#48B9AD"
-              className="!bottom-24 !right-6 !bg-[#101418]/90 !border-white/10 !rounded-xl"
-              maskColor="rgba(11, 14, 17, 0.85)"
+              className="!bottom-24 !right-6 !bg-[#0f172a]/75 !backdrop-blur-xl !border !border-white/15 !rounded-2xl"
+              maskColor="rgba(15, 23, 42, 0.8)"
             />
           </ReactFlow>
         )}
@@ -322,7 +322,7 @@ export default function Topology() {
       {/* ── FLOATING HEADER & MODE CONTROLS ── */}
       <header className="fixed top-0 left-0 right-0 z-20 px-6 sm:px-10 pt-6 flex flex-wrap items-center justify-between gap-4 pointer-events-none">
         <div className="pointer-events-auto">
-          <div className="flex items-center gap-2.5 text-xs font-mono text-[#7CE8DF]">
+          <div className="inline-flex items-center gap-2.5 text-xs font-mono text-[#7CE8DF] px-3 py-1 rounded-full floating-glass mb-1">
             <span className="w-1.5 h-1.5 rounded-full bg-[#7CE8DF] animate-pulse" />
             <span>{incidentId} · 4 NODES · 3 VECTORS</span>
           </div>
@@ -338,10 +338,10 @@ export default function Topology() {
                 cyberAudio.tactileClick();
                 setViewMode('graph');
               }}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer ${
+              className={`btn-glass px-3.5 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer ${
                 viewMode === 'graph'
-                  ? 'bg-[#ECEBE4] text-[#0B0E11] font-semibold'
-                  : 'text-[#8E9B99] hover:text-[#ECEBE4]'
+                  ? 'bg-white/90 text-[#0f172a] font-semibold shadow-[0_4px_14px_rgba(124,232,223,0.22)]'
+                  : 'text-[#94A3B8] hover:text-[#ECEBE4] hover:bg-white/10'
               }`}
             >
               Attack Graph
@@ -351,10 +351,10 @@ export default function Topology() {
                 cyberAudio.tactileClick();
                 setViewMode('globe');
               }}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer ${
+              className={`btn-glass px-3.5 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer ${
                 viewMode === 'globe'
-                  ? 'bg-[#ECEBE4] text-[#0B0E11] font-semibold'
-                  : 'text-[#8E9B99] hover:text-[#ECEBE4]'
+                  ? 'bg-white/90 text-[#0f172a] font-semibold shadow-[0_4px_14px_rgba(124,232,223,0.22)]'
+                  : 'text-[#94A3B8] hover:text-[#ECEBE4] hover:bg-white/10'
               }`}
             >
               3D Ballistic Radar
@@ -366,7 +366,7 @@ export default function Topology() {
               cyberAudio.tactileClick();
               setShowMitreModal(true);
             }}
-            className="floating-glass px-4 py-2 rounded-full text-xs font-medium text-[#ECEBE4] hover:border-[#48B9AD]/50 flex items-center gap-2 transition-all cursor-pointer"
+            className="btn-glass floating-glass px-4 py-2 rounded-full text-xs font-medium text-[#ECEBE4] hover:border-[#7CE8DF]/50 flex items-center gap-2 cursor-pointer"
           >
             <Layers className="w-3.5 h-3.5 text-[#7CE8DF]" />
             <span className="hidden sm:inline">MITRE ATT&CK</span>
@@ -376,9 +376,9 @@ export default function Topology() {
 
       {/* ── FLOATING CONTEXTUAL NODE INSPECTOR ── */}
       {selectedNode && (
-        <aside className="fixed right-4 top-20 bottom-24 w-[calc(100vw-2rem)] sm:w-96 z-30 floating-glass rounded-2xl p-6 flex flex-col justify-between overflow-y-auto">
+        <aside className="fixed right-4 top-20 bottom-24 w-[calc(100vw-2rem)] sm:w-96 z-30 glass-modal rounded-3xl p-6 flex flex-col justify-between overflow-y-auto animate-scale-in">
           <div className="space-y-5">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+            <div className="flex items-center justify-between border-b border-white/15 pb-3.5">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#48B9AD] animate-pulse" />
                 <span className="text-[11px] font-mono text-[#7CE8DF] tracking-wider">
@@ -387,7 +387,7 @@ export default function Topology() {
               </div>
               <button
                 onClick={() => setSelectedNode(null)}
-                className="w-7 h-7 rounded-full hover:bg-white/10 text-[#8E9B99] hover:text-[#ECEBE4] flex items-center justify-center transition-colors cursor-pointer"
+                className="btn-glass w-7 h-7 rounded-full bg-white/5 border border-white/15 hover:bg-white/15 text-[#94A3B8] hover:text-[#ECEBE4] flex items-center justify-center cursor-pointer"
                 title="Close Inspector (ESC)"
               >
                 <X className="w-4 h-4" />
@@ -403,10 +403,10 @@ export default function Topology() {
               </p>
             </div>
 
-            <div className="border-t border-white/10 pt-4 text-xs space-y-2.5 text-[#8E9B99] font-mono">
+            <div className="border-t border-white/15 pt-4 text-xs space-y-2.5 text-[#94A3B8] font-mono">
               <div className="flex justify-between">
                 <span>Investigator</span>
-                <span className="text-[#48B9AD] font-semibold">{selectedNode.data?.agent}</span>
+                <span className="text-[#7CE8DF] font-semibold">{selectedNode.data?.agent}</span>
               </div>
               {selectedNode.data?.ip && (
                 <div className="flex justify-between">
@@ -417,8 +417,8 @@ export default function Topology() {
             </div>
 
             {selectedNode.data?.ioc && (
-              <div className="space-y-2 border-t border-white/10 pt-4">
-                <span className="text-[11px] font-mono text-[#8E9B99] uppercase tracking-wider block">
+              <div className="space-y-2 border-t border-white/15 pt-4">
+                <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block">
                   Discovered Indicators
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -426,13 +426,13 @@ export default function Topology() {
                     <button
                       key={idx}
                       onClick={() => handleCopyIoc(item)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-[#ECEBE4] cursor-pointer transition-colors"
+                      className="btn-glass btn-glass-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-[#ECEBE4] cursor-pointer"
                     >
                       <span className="truncate max-w-[200px]">{item}</span>
                       {copiedIoc === item ? (
-                        <Check className="w-3 h-3 text-[#48B9AD]" />
+                        <Check className="w-3 h-3 text-[#7CE8DF]" />
                       ) : (
-                        <Copy className="w-3 h-3 text-[#8E9B99]" />
+                        <Copy className="w-3 h-3 text-[#94A3B8]" />
                       )}
                     </button>
                   ))}
@@ -441,13 +441,13 @@ export default function Topology() {
             )}
           </div>
 
-          <div className="pt-4 border-t border-white/10 mt-6">
+          <div className="pt-4 border-t border-white/15 mt-6">
             <button
               onClick={() => {
                 showToast('success', 'Context Transferred', 'Opening node in Spatial Investigation');
                 navigate('/investigate');
               }}
-              className="w-full py-3 rounded-full bg-[#ECEBE4] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="btn-glass btn-glass-primary w-full py-3 rounded-full font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Pivot to Spatial Investigation</span>
               <ArrowRight className="w-3.5 h-3.5" />

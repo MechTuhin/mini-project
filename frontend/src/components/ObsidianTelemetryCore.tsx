@@ -293,17 +293,17 @@ export const ObsidianTelemetryCore: React.FC<ObsidianTelemetryCoreProps> = ({
 
   return (
     <div
-      className={`relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden bg-[#101316] border border-[#28353D] shadow-obsidianLg ${className}`}
+      className={`relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden bg-[#0f172a]/70 backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.22)] ${className}`}
     >
       {/* Top Telemetry Header Bar */}
-      <div className="absolute top-4 left-5 right-5 z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs text-[#E7E5DE] pointer-events-none">
+      <div className="absolute top-4 left-5 right-5 z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs text-[#ECEBE4] pointer-events-none">
         {/* Left: Signal Vector Identity */}
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-[#48B9AD] animate-ping flex-shrink-0" />
-          <span className="font-semibold tracking-wider uppercase text-[#E7E5DE] text-[11px] sm:text-xs">
+          <span className="font-semibold tracking-wider uppercase text-[#ECEBE4] text-[11px] sm:text-xs">
             OBSIDIAN TELEMETRY // VECTOR-01
           </span>
-          <span className="px-2 py-0.5 rounded text-[10px] bg-[#1B2428] text-[#48B9AD] border border-[#28353D] hidden sm:inline">
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] bg-white/10 text-[#7CE8DF] border border-white/15 backdrop-blur-md hidden sm:inline">
             ACTIVE STREAM
           </span>
         </div>
@@ -311,19 +311,19 @@ export const ObsidianTelemetryCore: React.FC<ObsidianTelemetryCoreProps> = ({
         {/* Right: Real-time Velocity & Boost Interaction */}
         <div className="flex items-center justify-between sm:justify-end gap-4 pointer-events-auto">
           <div className="text-left sm:text-right">
-            <span className="text-[9px] text-[#9BA6A3] block tracking-wider uppercase">
+            <span className="text-[9px] text-[#94A3B8] block tracking-wider uppercase">
               TELEMETRY THROUGHPUT
             </span>
-            <span className="text-xs sm:text-sm font-bold text-[#48B9AD]">
-              {telemetrySpeed.toLocaleString()} <span className="text-[10px] text-[#9BA6A3]">PKTS/S</span>
+            <span className="text-xs sm:text-sm font-bold text-[#7CE8DF]">
+              {telemetrySpeed.toLocaleString()} <span className="text-[10px] text-[#94A3B8]">PKTS/S</span>
             </span>
           </div>
           <button
             onClick={() => setBoostActive(!boostActive)}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-sans font-semibold transition-all cursor-pointer ${
+            className={`btn-glass px-4 py-1.5 rounded-full text-xs font-sans font-semibold cursor-pointer ${
               boostActive
-                ? 'bg-[#48B9AD] text-[#101316] font-bold shadow-tealGlow'
-                : 'bg-[#1B2428] text-[#E7E5DE] border border-[#28353D] hover:border-[#48B9AD] hover:text-[#48B9AD]'
+                ? 'btn-glass-primary'
+                : 'btn-glass-secondary'
             }`}
           >
             {boostActive ? 'ACCELERATION ACTIVE' : 'ENGAGE BOOST'}
@@ -335,7 +335,7 @@ export const ObsidianTelemetryCore: React.FC<ObsidianTelemetryCoreProps> = ({
       <div ref={mountRef} className="absolute inset-0 cursor-crosshair" />
 
       {/* Bottom Telemetry Status Strip */}
-      <div className="absolute bottom-4 left-5 right-5 z-10 flex items-center justify-between font-mono text-[11px] text-[#9BA6A3] border-t border-[#28353D]/80 pt-3 pointer-events-none">
+      <div className="absolute bottom-4 left-5 right-5 z-10 flex items-center justify-between font-mono text-[11px] text-[#94A3B8] border-t border-white/15 pt-3 pointer-events-none">
         <div className="flex items-center gap-4 sm:gap-6">
           <span>LATENCY: <strong className="text-[#E7E5DE]">1.2ms</strong></span>
           <span>CONSENSUS: <strong className="text-[#48B9AD]">SYNCHRONIZED</strong></span>

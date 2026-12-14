@@ -432,38 +432,38 @@ export const AttackTopologyGraph: React.FC<AttackTopologyGraphProps> = ({
   };
 
   return (
-    <div className="glass-card rounded-xl border border-soc-border p-6 space-y-4 shadow-2xl relative overflow-hidden">
+    <div className="glass-card rounded-2xl p-6 space-y-4 relative overflow-hidden">
       {/* Topology Header & Control Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-soc-border pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/15 pb-4">
         <div>
-          <div className="flex items-center space-x-2 text-soc-accent font-mono text-xs uppercase tracking-wider mb-1">
-            <Share2 className="h-3.5 w-3.5 text-soc-accent animate-pulse" />
+          <div className="flex items-center space-x-2 text-[#7CE8DF] font-mono text-xs uppercase tracking-wider mb-1">
+            <Share2 className="h-3.5 w-3.5 text-[#7CE8DF] animate-pulse" />
             <span>Interactive Attack Surface & Topology Mapping</span>
           </div>
-          <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-[#ECEBE4] flex items-center gap-2">
             Cross-Vector Attack Topology Graph
             {isCoordinated ? (
-              <span className="text-[10px] px-2 py-0.5 rounded bg-soc-danger/15 border border-soc-danger/40 text-soc-danger font-mono font-bold">
+              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-red-500/15 border border-red-400/35 text-red-200 font-mono font-bold">
                 MULTI-STAGE CORRELATED
               </span>
             ) : (
-              <span className="text-[10px] px-2 py-0.5 rounded bg-soc-success/15 border border-soc-success/40 text-soc-success font-mono font-bold">
+              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 font-mono font-bold">
                 ISOLATED ENTITIES
               </span>
             )}
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#94A3B8]">
             Interactive Cytoscape topology visualizing entity intersection links ({pivotIp}) from Phishing lure to Network Daemons and CVEs.
           </p>
         </div>
 
         {/* Graph Navigation Toolbar */}
-        <div className="flex items-center space-x-1.5 bg-soc-bg border border-soc-border rounded-lg p-1">
+        <div className="flex items-center space-x-1.5 floating-glass rounded-xl p-1">
           <button
             type="button"
             onClick={handleZoomIn}
             title="Zoom In"
-            className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition"
+            className="btn-glass p-1.5 rounded-lg hover:bg-white/10 text-[#94A3B8] hover:text-[#ECEBE4] cursor-pointer"
           >
             <ZoomIn className="h-4 w-4" />
           </button>
@@ -471,7 +471,7 @@ export const AttackTopologyGraph: React.FC<AttackTopologyGraphProps> = ({
             type="button"
             onClick={handleZoomOut}
             title="Zoom Out"
-            className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition"
+            className="btn-glass p-1.5 rounded-lg hover:bg-white/10 text-[#94A3B8] hover:text-[#ECEBE4] cursor-pointer"
           >
             <ZoomOut className="h-4 w-4" />
           </button>
@@ -479,7 +479,7 @@ export const AttackTopologyGraph: React.FC<AttackTopologyGraphProps> = ({
             type="button"
             onClick={handleFit}
             title="Fit to Screen"
-            className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition"
+            className="btn-glass p-1.5 rounded-lg hover:bg-white/10 text-[#94A3B8] hover:text-[#ECEBE4] cursor-pointer"
           >
             <Maximize2 className="h-4 w-4" />
           </button>
@@ -487,7 +487,7 @@ export const AttackTopologyGraph: React.FC<AttackTopologyGraphProps> = ({
             type="button"
             onClick={handleReset}
             title="Reset Position"
-            className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition"
+            className="btn-glass p-1.5 rounded-lg hover:bg-white/10 text-[#94A3B8] hover:text-[#ECEBE4] cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
           </button>

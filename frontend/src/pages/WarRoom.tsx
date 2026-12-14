@@ -289,22 +289,22 @@ export default function WarRoom() {
   const orbitRadiusPct = 31;
 
   return (
-    <div className="relative min-h-screen w-full bg-[#0B0E11] text-[#ECEBE4] overflow-hidden flex flex-col justify-between pb-24">
+    <div className="relative min-h-screen w-full text-[#ECEBE4] overflow-hidden flex flex-col justify-between pb-24 animate-fade-in">
       {/* Subtle radial atmosphere */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at 42% 50%, rgba(72, 185, 173, 0.08) 0%, rgba(11, 14, 17, 0.96) 68%)',
+            'radial-gradient(circle at 42% 50%, rgba(72, 185, 173, 0.09) 0%, transparent 66%)',
         }}
       />
 
       {/* ── FLOATING TOP CONTROLS ── */}
       <header className="relative z-20 px-6 sm:px-10 pt-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-3">
+          <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full glass-surface mb-1.5">
             <span className="inline-block w-2 h-2 rounded-full bg-[#D75C60] animate-pulse" />
-            <span className="font-mono text-xs text-[#D75C60] font-semibold">
+            <span className="font-mono text-xs text-[#FECACA] font-semibold">
               {report?.severity || 'CRITICAL'} · {report?.incident_id || 'INC-2026-98124'}
             </span>
           </div>
@@ -326,10 +326,10 @@ export default function WarRoom() {
                   setLogText(PRESETS[key].raw_logs);
                   setTargetNetwork(PRESETS[key].target_network);
                 }}
-                className={`px-3 py-1 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                className={`btn-glass px-3 py-1 rounded-full text-xs font-mono transition-all cursor-pointer ${
                   activeScenario === key
-                    ? 'bg-[#ECEBE4] text-[#0B0E11] font-semibold'
-                    : 'text-[#8E9B99] hover:text-[#ECEBE4]'
+                    ? 'bg-white/90 text-[#0f172a] font-semibold shadow-[0_4px_14px_rgba(124,232,223,0.22)]'
+                    : 'text-[#94A3B8] hover:text-[#ECEBE4] hover:bg-white/10'
                 }`}
               >
                 Scenario {key}
@@ -342,7 +342,7 @@ export default function WarRoom() {
               cyberAudio.tactileClick();
               setDrawerMode(drawerMode === 'payload' ? 'none' : 'payload');
             }}
-            className="floating-glass px-3.5 py-2 rounded-full text-xs font-medium text-[#C8D0CE] hover:text-[#ECEBE4] flex items-center gap-2 cursor-pointer"
+            className="btn-glass floating-glass px-3.5 py-2 rounded-full text-xs font-medium text-[#C8D0CE] hover:text-[#ECEBE4] flex items-center gap-2 cursor-pointer"
           >
             <Sliders className="w-3.5 h-3.5 text-[#7CE8DF]" />
             <span>Payload</span>
@@ -353,7 +353,7 @@ export default function WarRoom() {
               cyberAudio.tactileClick();
               setDrawerMode(drawerMode === 'vault' ? 'none' : 'vault');
             }}
-            className="floating-glass px-3.5 py-2 rounded-full text-xs font-medium text-[#C8D0CE] hover:text-[#ECEBE4] flex items-center gap-2 cursor-pointer"
+            className="btn-glass floating-glass px-3.5 py-2 rounded-full text-xs font-medium text-[#C8D0CE] hover:text-[#ECEBE4] flex items-center gap-2 cursor-pointer"
           >
             <Archive className="w-3.5 h-3.5 text-[#D59A54]" />
             <span>Vault</span>
@@ -364,9 +364,9 @@ export default function WarRoom() {
               cyberAudio.tactileClick();
               setShowMitreModal(true);
             }}
-            className="floating-glass px-3.5 py-2 rounded-full text-xs font-medium text-[#C8D0CE] hover:text-[#ECEBE4] flex items-center gap-2 cursor-pointer"
+            className="btn-glass floating-glass px-3.5 py-2 rounded-full text-xs font-medium text-[#C8D0CE] hover:text-[#ECEBE4] flex items-center gap-2 cursor-pointer"
           >
-            <Layers className="w-3.5 h-3.5 text-[#48B9AD]" />
+            <Layers className="w-3.5 h-3.5 text-[#7CE8DF]" />
             <span className="hidden sm:inline">MITRE ATT&CK</span>
           </button>
         </div>
@@ -417,16 +417,16 @@ export default function WarRoom() {
               cyberAudio.tactileClick();
               setDrawerMode('consensus');
             }}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 sm:w-44 sm:h-44 rounded-full floating-glass border border-[#48B9AD]/40 hover:border-[#7CE8DF] flex flex-col items-center justify-center text-center p-4 transition-all cursor-pointer group shadow-tealGlow"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 sm:w-44 sm:h-44 rounded-full floating-glass border border-[#48B9AD]/45 hover:border-[#7CE8DF] hover:scale-[1.03] active:scale-[0.98] flex flex-col items-center justify-center text-center p-4 transition-all duration-250 cursor-pointer group shadow-[0_8px_32px_rgba(0,0,0,0.28),0_0_28px_rgba(72,185,173,0.25)]"
           >
             <span className="font-mono text-[10px] tracking-widest text-[#7CE8DF]">CONSENSUS</span>
             <span className="font-display text-2xl sm:text-3xl font-semibold text-[#ECEBE4] mt-1">
               {report?.confidence || 96}%
             </span>
-            <span className="text-[11px] text-[#8E9B99] mt-1 line-clamp-1">
+            <span className="text-[11px] text-[#94A3B8] mt-1 line-clamp-1">
               {report?.verdict || 'Intrusion Confirmed'}
             </span>
-            <span className="mt-2 text-[10px] font-mono text-[#48B9AD] opacity-75 group-hover:opacity-100">
+            <span className="mt-2 text-[10px] font-mono text-[#7CE8DF] opacity-80 group-hover:opacity-100">
               Inspect Verdict →
             </span>
           </button>
@@ -450,22 +450,22 @@ export default function WarRoom() {
                   setDrawerMode('agent');
                 }}
                 style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 transition-all cursor-pointer group ${
-                  isReached ? 'opacity-100' : 'opacity-40 hover:opacity-80'
+                className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 transition-all duration-250 cursor-pointer group ${
+                  isReached ? 'opacity-100' : 'opacity-40 hover:opacity-85'
                 }`}
               >
                 <div
-                  className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full floating-glass flex items-center justify-center transition-all ${
-                    isSelected ? 'scale-115 ring-2 ring-[#7CE8DF]' : 'group-hover:scale-105'
+                  className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full floating-glass flex items-center justify-center transition-all duration-250 ${
+                    isSelected ? 'scale-110 ring-2 ring-[#7CE8DF]' : 'group-hover:scale-105'
                   }`}
                   style={{
-                    borderColor: isSelected ? meta.color : 'rgba(255,255,255,0.14)',
+                    borderColor: isSelected ? meta.color : 'rgba(255,255,255,0.16)',
                     boxShadow: isSelected ? `0 0 24px -4px ${meta.color}66` : undefined,
                   }}
                 >
                   <Icon className="w-5 h-5" style={{ color: meta.color }} />
                 </div>
-                <div className="px-2.5 py-0.5 rounded-full bg-[#0B0E11]/85 border border-white/10 text-[11px] font-medium text-[#ECEBE4] whitespace-nowrap">
+                <div className="px-2.5 py-0.5 rounded-full floating-glass text-[11px] font-medium text-[#ECEBE4] whitespace-nowrap">
                   {meta.name}
                 </div>
               </button>
@@ -482,7 +482,7 @@ export default function WarRoom() {
               cyberAudio.tactileClick();
               setIsPlaying((p) => !p);
             }}
-            className="w-8 h-8 rounded-full bg-[#ECEBE4] text-[#0B0E11] flex items-center justify-center hover:bg-[#7CE8DF] transition-colors cursor-pointer"
+            className="btn-glass w-8 h-8 rounded-full bg-white/90 text-[#0f172a] flex items-center justify-center hover:bg-[#7CE8DF] transition-all cursor-pointer"
             title={isPlaying ? 'Pause Deliberation' : 'Play Deliberation'}
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
@@ -493,12 +493,12 @@ export default function WarRoom() {
               setSelectedStageIndex((i) => Math.min(allMessages.length - 1, i + 1));
               setDrawerMode('agent');
             }}
-            className="w-8 h-8 rounded-full hover:bg-white/10 text-[#C8D0CE] flex items-center justify-center transition-colors cursor-pointer"
+            className="btn-glass w-8 h-8 rounded-full hover:bg-white/10 text-[#C8D0CE] flex items-center justify-center transition-all cursor-pointer"
             title="Next Agent Stage"
           >
             <FastForward className="w-3.5 h-3.5" />
           </button>
-          <span className="text-xs font-mono text-[#8E9B99] px-2">
+          <span className="text-xs font-mono text-[#94A3B8] px-2">
             Stage {selectedStageIndex + 1} / {allMessages.length}
           </span>
         </div>
@@ -506,7 +506,7 @@ export default function WarRoom() {
         <button
           onClick={handleRunInvestigation}
           disabled={isLoading}
-          className="px-6 py-2.5 rounded-full bg-[#48B9AD] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50 shadow-tealGlow"
+          className="btn-glass btn-glass-primary px-6 py-2.5 rounded-full font-semibold text-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
         >
           <RotateCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
           <span>{isLoading ? 'Dispatching Swarm...' : 'Dispatch Live Swarm'}</span>
@@ -515,9 +515,9 @@ export default function WarRoom() {
 
       {/* ── CONTEXTUAL SLIDE-OVER DRAWER ── */}
       {drawerMode !== 'none' && (
-        <aside className="fixed right-4 top-20 bottom-24 w-[calc(100vw-2rem)] sm:w-[400px] z-30 floating-glass rounded-2xl p-6 flex flex-col justify-between overflow-y-auto">
+        <aside className="fixed right-4 top-20 bottom-24 w-[calc(100vw-2rem)] sm:w-[400px] z-30 glass-modal rounded-3xl p-6 flex flex-col justify-between overflow-y-auto animate-scale-in">
           <div>
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+            <div className="flex items-center justify-between pb-4 border-b border-white/15 mb-5">
               <span className="font-mono text-xs text-[#7CE8DF] tracking-wider uppercase">
                 {drawerMode === 'agent' && `Stage ${agentMeta.stageNum} · ${agentMeta.stageName}`}
                 {drawerMode === 'consensus' && 'Final Consensus & Containment'}
@@ -526,7 +526,7 @@ export default function WarRoom() {
               </span>
               <button
                 onClick={() => setDrawerMode('none')}
-                className="w-7 h-7 rounded-full hover:bg-white/10 flex items-center justify-center text-[#8E9B99] hover:text-[#ECEBE4] cursor-pointer"
+                className="btn-glass w-7 h-7 rounded-full bg-white/5 border border-white/15 hover:bg-white/15 flex items-center justify-center text-[#94A3B8] hover:text-[#ECEBE4] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -534,10 +534,10 @@ export default function WarRoom() {
 
             {/* AGENT INSPECTOR */}
             {drawerMode === 'agent' && currentMsg && (
-              <div className="space-y-5">
+              <div className="space-y-5 animate-fade-in">
                 <div className="flex items-center gap-3">
                   <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center border border-white/15"
+                    className="w-11 h-11 rounded-2xl flex items-center justify-center border border-white/20 backdrop-blur-md"
                     style={{ backgroundColor: `${agentMeta.color}20` }}
                   >
                     <ActiveIcon className="w-5 h-5" style={{ color: agentMeta.color }} />
@@ -546,7 +546,7 @@ export default function WarRoom() {
                     <h2 className="font-display text-xl font-semibold text-[#ECEBE4]">
                       {agentMeta.name}
                     </h2>
-                    <p className="text-xs font-mono text-[#8E9B99]">
+                    <p className="text-xs font-mono text-[#94A3B8]">
                       {currentMsg.action} · {currentMsg.timestamp}
                     </p>
                   </div>
@@ -555,8 +555,8 @@ export default function WarRoom() {
                 <p className="text-sm text-[#C8D0CE] leading-relaxed">{currentMsg.content}</p>
 
                 {currentMsg.iocs?.length > 0 && (
-                  <div className="pt-4 border-t border-white/10">
-                    <div className="text-xs font-mono text-[#8E9B99] mb-3">
+                  <div className="pt-4 border-t border-white/15">
+                    <div className="text-xs font-mono text-[#94A3B8] mb-3">
                       EXTRACTED INDICATORS (CLICK TO COPY)
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -564,13 +564,13 @@ export default function WarRoom() {
                         <button
                           key={ioc}
                           onClick={() => handleCopyIoc(ioc)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-[#ECEBE4] cursor-pointer"
+                          className="btn-glass btn-glass-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-[#ECEBE4] cursor-pointer"
                         >
                           <span>{ioc}</span>
                           {copiedIoc === ioc ? (
-                            <Check className="w-3 h-3 text-[#48B9AD]" />
+                            <Check className="w-3 h-3 text-[#7CE8DF]" />
                           ) : (
-                            <Copy className="w-3 h-3 text-[#8E9B99]" />
+                            <Copy className="w-3 h-3 text-[#94A3B8]" />
                           )}
                         </button>
                       ))}
@@ -582,29 +582,29 @@ export default function WarRoom() {
 
             {/* CONSENSUS & CONTAINMENT */}
             {drawerMode === 'consensus' && (
-              <div className="space-y-5">
+              <div className="space-y-5 animate-fade-in">
                 <div>
-                  <div className="text-xs text-[#8E9B99]">Verdict</div>
+                  <div className="text-xs text-[#94A3B8]">Verdict</div>
                   <div className="font-display text-2xl font-semibold text-[#ECEBE4] mt-0.5">
                     {report?.verdict}
                   </div>
                 </div>
 
-                <div className="border-t border-white/10 pt-4">
-                  <div className="text-xs font-mono text-[#8E9B99] mb-2">ATTACK VECTORS</div>
+                <div className="border-t border-white/15 pt-4">
+                  <div className="text-xs font-mono text-[#94A3B8] mb-2">ATTACK VECTORS</div>
                   <ul className="space-y-2 text-sm text-[#C8D0CE]">
                     {(report?.attack_vectors || []).map((v: string, i: number) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="text-[#D75C60] font-mono text-xs mt-0.5">0{i + 1}</span>
+                        <span className="text-[#FECACA] font-mono text-xs mt-0.5">0{i + 1}</span>
                         <span>{v}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="border-t border-white/10 pt-4">
-                  <div className="text-xs font-mono text-[#8E9B99] mb-2">CONTAINMENT PLAYBOOK</div>
-                  <pre className="p-3 rounded-xl bg-[#0B0E11] border border-white/10 text-[11px] font-mono text-[#7CE8DF] overflow-x-auto leading-relaxed">
+                <div className="border-t border-white/15 pt-4">
+                  <div className="text-xs font-mono text-[#94A3B8] mb-2">CONTAINMENT PLAYBOOK</div>
+                  <pre className="p-3.5 rounded-2xl bg-[#0b1120]/80 border border-white/15 text-[11px] font-mono text-[#7CE8DF] overflow-x-auto leading-relaxed">
                     {(report?.containment_commands || []).join('\n')}
                   </pre>
                 </div>
@@ -615,10 +615,10 @@ export default function WarRoom() {
                       cyberAudio.tactileClick();
                       setSafetyUnlocked((s) => !s);
                     }}
-                    className={`px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 border cursor-pointer ${
+                    className={`btn-glass px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 border cursor-pointer ${
                       safetyUnlocked
-                        ? 'border-[#D59A54]/60 text-[#D59A54] bg-[#D59A54]/10'
-                        : 'border-white/15 text-[#8E9B99]'
+                        ? 'border-amber-400/50 text-amber-200 bg-amber-500/15 shadow-[0_0_18px_rgba(213,154,84,0.2)]'
+                        : 'btn-glass-secondary text-[#94A3B8]'
                     }`}
                   >
                     {safetyUnlocked ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
@@ -632,7 +632,7 @@ export default function WarRoom() {
                       setQuarantineDeployed(true);
                       showToast('success', 'Containment Executed', 'Host 192.168.1.105 isolated.');
                     }}
-                    className="flex-1 py-2 px-4 rounded-full bg-[#D75C60] hover:bg-[#e36c70] disabled:opacity-40 text-white text-xs font-semibold cursor-pointer transition-all"
+                    className="btn-glass btn-glass-danger flex-1 py-2 px-4 rounded-full text-xs font-semibold cursor-pointer disabled:opacity-40"
                   >
                     {quarantineDeployed ? 'Quarantine Active' : 'Deploy Quarantine'}
                   </button>
@@ -642,36 +642,36 @@ export default function WarRoom() {
 
             {/* PAYLOAD EDITOR */}
             {drawerMode === 'payload' && (
-              <div className="space-y-4">
+              <div className="space-y-4 animate-fade-in">
                 <div>
-                  <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">TARGET CIDR</label>
+                  <label className="block text-xs font-mono text-[#94A3B8] mb-1.5">TARGET CIDR</label>
                   <input
                     value={targetNetwork}
                     onChange={(e) => setTargetNetwork(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0B0E11] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                    className="glass-input w-full px-3.5 py-2 text-xs font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">EMAIL ENVELOPE</label>
+                  <label className="block text-xs font-mono text-[#94A3B8] mb-1.5">EMAIL ENVELOPE</label>
                   <textarea
                     rows={4}
                     value={emailText}
                     onChange={(e) => setEmailText(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0B0E11] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                    className="glass-input w-full px-3.5 py-2 text-xs font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">SYSLOG STREAM</label>
+                  <label className="block text-xs font-mono text-[#94A3B8] mb-1.5">SYSLOG STREAM</label>
                   <textarea
                     rows={4}
                     value={logText}
                     onChange={(e) => setLogText(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0B0E11] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                    className="glass-input w-full px-3.5 py-2 text-xs font-mono"
                   />
                 </div>
                 <button
                   onClick={handleRunInvestigation}
-                  className="w-full py-2.5 rounded-full bg-[#48B9AD] text-[#0B0E11] font-semibold text-xs cursor-pointer"
+                  className="btn-glass btn-glass-primary w-full py-2.5 rounded-full font-semibold text-xs cursor-pointer"
                 >
                   Run Investigation on Custom Payload
                 </button>
@@ -680,19 +680,19 @@ export default function WarRoom() {
 
             {/* CASE VAULT */}
             {drawerMode === 'vault' && (
-              <div className="space-y-4">
+              <div className="space-y-4 animate-fade-in">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-[#8E9B99] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     placeholder="Filter incidents..."
                     value={vaultSearch}
                     onChange={(e) => setVaultSearch(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 rounded-full bg-[#0B0E11] border border-white/10 text-xs text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                    className="glass-input w-full pl-9 pr-3.5 py-2 !rounded-full text-xs"
                   />
                 </div>
                 <div className="divide-y divide-white/10">
                   {filteredVault.length === 0 ? (
-                    <p className="text-xs text-[#8E9B99] py-6 text-center">
+                    <p className="text-xs text-[#94A3B8] py-6 text-center">
                       No archived incidents match your filter.
                     </p>
                   ) : (
@@ -700,11 +700,11 @@ export default function WarRoom() {
                       <div key={inc.id} className="py-3 flex items-center justify-between gap-2">
                         <div>
                           <div className="font-mono text-xs text-[#ECEBE4]">{inc.id}</div>
-                          <div className="text-xs text-[#8E9B99] line-clamp-1">{inc.root_cause}</div>
+                          <div className="text-xs text-[#94A3B8] line-clamp-1">{inc.root_cause}</div>
                         </div>
                         <button
                           onClick={() => navigate(`/intelligence?incident=${inc.id}`)}
-                          className="text-xs text-[#7CE8DF] hover:underline flex items-center gap-1 cursor-pointer"
+                          className="glass-link text-xs text-[#7CE8DF] flex items-center gap-1 cursor-pointer"
                         >
                           <span>Graph</span>
                           <ExternalLink className="w-3 h-3" />
@@ -717,11 +717,11 @@ export default function WarRoom() {
             )}
           </div>
 
-          <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#8E9B99]">
+          <div className="pt-4 border-t border-white/15 flex items-center justify-between text-xs text-[#94A3B8]">
             <span>Target: {targetNetwork}</span>
             <button
               onClick={() => navigate('/intelligence')}
-              className="text-[#7CE8DF] hover:underline cursor-pointer"
+              className="glass-link text-[#7CE8DF] cursor-pointer"
             >
               Open Threat Graph →
             </button>

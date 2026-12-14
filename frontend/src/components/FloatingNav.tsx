@@ -60,10 +60,10 @@ export default function FloatingNav() {
 
   return (
     <>
-      <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
+      <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[95vw] animate-fade-up">
         <nav
           aria-label="Primary Navigation"
-          className="floating-glass rounded-full px-2.5 py-1.5 flex items-center gap-1 sm:gap-1.5"
+          className="floating-glass rounded-full px-3 py-2 flex items-center gap-1 sm:gap-1.5"
         >
           {/* Return to Cinematic Story */}
           <button
@@ -72,12 +72,12 @@ export default function FloatingNav() {
               navigate('/');
             }}
             title="Replay Cinematic Entry"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#7CE8DF] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            className="btn-glass w-8 h-8 rounded-full flex items-center justify-center text-[#7CE8DF] hover:bg-white/12 transition-all duration-250 cursor-pointer shrink-0"
           >
             <Shield className="w-4 h-4" />
           </button>
 
-          <div className="w-[1px] h-4 bg-white/10 mx-0.5 shrink-0" />
+          <div className="w-[1px] h-4 bg-white/15 mx-0.5 shrink-0" />
 
           {/* 5 Core Experiences */}
           <div className="flex items-center gap-0.5 sm:gap-1">
@@ -89,10 +89,10 @@ export default function FloatingNav() {
                   to={item.path}
                   onClick={() => cyberAudio.tactileClick()}
                   className={({ isActive }) =>
-                    `flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer shrink-0 ${
+                    `btn-glass flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-250 cursor-pointer shrink-0 ${
                       isActive
-                        ? 'bg-[#ECEBE4] text-[#0B0E11] shadow-sm font-semibold'
-                        : 'text-[#8E9B99] hover:text-[#ECEBE4] hover:bg-white/5'
+                        ? 'bg-white/90 text-[#0f172a] shadow-[0_4px_20px_rgba(124,232,223,0.28)] font-semibold'
+                        : 'text-[#C8D0CE]/80 hover:text-[#ECEBE4] hover:bg-white/10'
                     }`
                   }
                 >
@@ -103,7 +103,7 @@ export default function FloatingNav() {
             })}
           </div>
 
-          <div className="w-[1px] h-4 bg-white/10 mx-0.5 shrink-0" />
+          <div className="w-[1px] h-4 bg-white/15 mx-0.5 shrink-0" />
 
           {/* Command Palette Trigger */}
           <button
@@ -112,7 +112,7 @@ export default function FloatingNav() {
               setCmdOpen(true);
             }}
             title="Command Palette (Ctrl+K)"
-            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-mono text-[#8E9B99] hover:text-[#ECEBE4] hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+            className="btn-glass hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-mono text-[#94A3B8] hover:text-[#ECEBE4] hover:bg-white/10 transition-all duration-250 cursor-pointer shrink-0"
           >
             <Command className="w-3 h-3" />
             <span>K</span>
@@ -122,9 +122,9 @@ export default function FloatingNav() {
           <button
             onClick={handleToggleAudio}
             title={muted ? 'Unmute Audio' : 'Mute Audio'}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#8E9B99] hover:text-[#ECEBE4] hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+            className="btn-glass w-8 h-8 rounded-full flex items-center justify-center text-[#94A3B8] hover:text-[#ECEBE4] hover:bg-white/10 transition-all duration-250 cursor-pointer shrink-0"
           >
-            {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#48B9AD]" />}
+            {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#7CE8DF]" />}
           </button>
 
           {/* Operator Session / Logout */}
@@ -136,7 +136,7 @@ export default function FloatingNav() {
                 navigate('/login');
               }}
               title={`Signed in as ${username} (Click to sign out)`}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-[#8E9B99] hover:text-[#D75C60] hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+              className="btn-glass w-8 h-8 rounded-full flex items-center justify-center text-[#94A3B8] hover:text-[#FECACA] hover:bg-red-500/15 transition-all duration-250 cursor-pointer shrink-0"
             >
               <LogOut className="w-3.5 h-3.5" />
             </button>

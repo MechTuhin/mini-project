@@ -62,24 +62,28 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map((t) => {
           const config = {
             success: {
-              border: 'border-emerald-200',
+              border: 'border-emerald-400/35',
               icon: CheckCircle2,
-              iconColor: 'text-emerald-600',
+              iconColor: 'text-emerald-300',
+              glow: 'shadow-[0_8px_32px_rgba(0,0,0,0.32),0_0_20px_rgba(52,211,153,0.16)]',
             },
             error: {
-              border: 'border-red-200',
+              border: 'border-red-400/35',
               icon: AlertCircle,
-              iconColor: 'text-red-600',
+              iconColor: 'text-red-300',
+              glow: 'shadow-[0_8px_32px_rgba(0,0,0,0.32),0_0_20px_rgba(248,113,113,0.18)]',
             },
             warning: {
-              border: 'border-amber-200',
+              border: 'border-amber-400/35',
               icon: AlertTriangle,
-              iconColor: 'text-amber-600',
+              iconColor: 'text-amber-300',
+              glow: 'shadow-[0_8px_32px_rgba(0,0,0,0.32),0_0_20px_rgba(251,191,36,0.16)]',
             },
             info: {
-              border: 'border-blue-200',
+              border: 'border-sky-400/35',
               icon: Info,
-              iconColor: 'text-blue-600',
+              iconColor: 'text-[#7CE8DF]',
+              glow: 'shadow-[0_8px_32px_rgba(0,0,0,0.32),0_0_20px_rgba(124,232,223,0.16)]',
             },
           }[t.type];
 
@@ -88,24 +92,24 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto p-4 rounded-lg bg-white ${config.border} border shadow-lg flex items-start gap-3 transition-all font-sans text-xs`}
+              className={`pointer-events-auto p-4 rounded-2xl floating-glass ${config.border} ${config.glow} flex items-start gap-3 transition-all duration-250 font-sans text-xs animate-scale-in`}
             >
-              <div className="p-0.5 rounded flex-shrink-0 mt-0.5">
+              <div className="p-1 rounded-lg bg-white/10 border border-white/10 flex-shrink-0 mt-0.5">
                 <IconComponent className={`w-4 h-4 ${config.iconColor}`} />
               </div>
               <div className="flex-1 min-w-0">
                 {t.title && (
-                  <h4 className="font-bold text-slate-900 tracking-tight mb-0.5">
+                  <h4 className="font-semibold text-[#ECEBE4] tracking-tight mb-0.5">
                     {t.title}
                   </h4>
                 )}
                 {t.message && (
-                  <p className="text-slate-600 leading-relaxed break-words">{t.message}</p>
+                  <p className="text-[#C8D0CE] leading-relaxed break-words">{t.message}</p>
                 )}
               </div>
               <button
                 onClick={() => removeToast(t.id)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded transition-colors flex-shrink-0"
+                className="text-[#94A3B8] hover:text-[#ECEBE4] hover:bg-white/10 p-1 rounded-full transition-colors flex-shrink-0 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

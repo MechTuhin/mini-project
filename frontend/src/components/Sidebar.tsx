@@ -61,7 +61,7 @@ export default function Sidebar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#101316]/95 backdrop-blur-md border-b border-[#28353D] transition-all">
+      <header className="sticky top-0 z-40 w-full floating-glass border-x-0 border-t-0 border-b border-white/15 transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Left Brand Identity: SENTINEL // OBSIDIAN */}
           <div className="flex items-center gap-3 flex-shrink-0">
@@ -69,19 +69,19 @@ export default function Sidebar() {
               className="flex items-center gap-2.5 cursor-pointer group"
               onClick={() => navigate('/')}
             >
-              <div className="w-8 h-8 rounded-lg bg-[#1B2428] border border-[#28353D] flex items-center justify-center text-[#48B9AD] transition-all group-hover:border-[#48B9AD] group-hover:shadow-tealGlow">
+              <div className="w-8 h-8 rounded-xl bg-white/[0.08] border border-white/15 flex items-center justify-center text-[#7CE8DF] transition-all duration-250 group-hover:border-[#7CE8DF]/60 group-hover:shadow-tealGlow">
                 <Shield className="w-4 h-4 stroke-[2.2]" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold tracking-tight text-[#E7E5DE] block leading-tight font-display whitespace-nowrap">
+                  <span className="text-sm font-bold tracking-tight text-[#ECEBE4] block leading-tight font-display whitespace-nowrap">
                     Sentinel-AI
                   </span>
-                  <span className="hidden sm:inline-block px-1.5 py-0.2 rounded text-[10px] font-mono font-semibold bg-[#151B1F] text-[#48B9AD] border border-[#28353D] whitespace-nowrap">
+                  <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-white/[0.08] text-[#7CE8DF] border border-white/15 whitespace-nowrap">
                     Obsidian
                   </span>
                 </div>
-                <span className="text-[10px] text-[#9BA6A3] font-medium block whitespace-nowrap tracking-wide">
+                <span className="text-[10px] text-[#94A3B8] font-medium block whitespace-nowrap tracking-wide">
                   Autonomous Multi-Agent Defense
                 </span>
               </div>
@@ -96,10 +96,10 @@ export default function Sidebar() {
                 to={to}
                 end={exact}
                 className={({ isActive }) =>
-                  `relative px-3.5 py-2 text-xs font-medium rounded-lg transition-all flex items-center gap-2 whitespace-nowrap ${
+                  `btn-glass relative px-3.5 py-2 text-xs font-medium rounded-xl transition-all duration-250 flex items-center gap-2 whitespace-nowrap ${
                     isActive
-                      ? 'text-[#48B9AD] font-semibold bg-[#1B2428] border border-[#28353D] shadow-obsidianSm'
-                      : 'text-[#9BA6A3] hover:text-[#E7E5DE] hover:bg-[#151B1F]'
+                      ? 'text-[#7CE8DF] font-semibold bg-white/10 border border-white/20 shadow-[0_4px_16px_rgba(0,0,0,0.2)]'
+                      : 'text-[#94A3B8] hover:text-[#ECEBE4] hover:bg-white/[0.06]'
                   }`
                 }
               >
@@ -112,7 +112,7 @@ export default function Sidebar() {
           {/* Right Precision Telemetry Controls */}
           <div className="flex items-center gap-2 sm:gap-3 text-xs flex-shrink-0">
             {/* UTC Clock Readout */}
-            <span className="hidden lg:inline text-xs font-mono text-[#9BA6A3] bg-[#151B1F] px-2.5 py-1 rounded-md border border-[#28353D] whitespace-nowrap">
+            <span className="hidden lg:inline text-xs font-mono text-[#94A3B8] bg-white/[0.06] px-2.5 py-1 rounded-lg border border-white/15 whitespace-nowrap">
               {utcTime}
             </span>
 
@@ -122,12 +122,12 @@ export default function Sidebar() {
                 cyberAudio.tactileClick();
                 setCmdOpen(true);
               }}
-              className="flex items-center gap-1.5 sm:gap-2 text-[#9BA6A3] hover:text-[#E7E5DE] bg-[#151B1F] hover:bg-[#1B2428] border border-[#28353D] px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
+              className="btn-glass btn-glass-secondary flex items-center gap-1.5 sm:gap-2 text-[#C8D0CE] hover:text-[#ECEBE4] px-3 py-1.5 rounded-xl cursor-pointer"
               title="Quick Search (⌘K / Ctrl+K)"
             >
-              <Search className="w-3.5 h-3.5 text-[#77968A]" />
+              <Search className="w-3.5 h-3.5 text-[#7CE8DF]" />
               <span className="hidden sm:inline text-xs font-medium">Search</span>
-              <kbd className="text-[10px] font-mono bg-[#1B2428] text-[#9BA6A3] border border-[#28353D] px-1 py-0.2 rounded">
+              <kbd className="text-[10px] font-mono bg-white/10 text-[#C8D0CE] border border-white/15 px-1.5 py-0.2 rounded-md">
                 ⌘K
               </kbd>
             </button>
@@ -143,16 +143,16 @@ export default function Sidebar() {
                   muted ? 'Tactile sound notifications disabled' : 'Harmonic telemetry chimes armed'
                 );
               }}
-              className="p-1.5 text-[#9BA6A3] hover:text-[#E7E5DE] rounded-lg hover:bg-[#151B1F] transition-colors cursor-pointer"
+              className="btn-glass p-2 text-[#94A3B8] hover:text-[#ECEBE4] rounded-xl hover:bg-white/10 cursor-pointer"
               title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
             >
-              {isMuted ? <VolumeX className="w-4 h-4 text-[#657370]" /> : <Volume2 className="w-4 h-4 text-[#48B9AD]" />}
+              {isMuted ? <VolumeX className="w-4 h-4 text-[#657370]" /> : <Volume2 className="w-4 h-4 text-[#7CE8DF]" />}
             </button>
 
             {/* Analyst Profile & Exit */}
-            <div className="flex items-center gap-2 pl-2 border-l border-[#28353D]">
-              <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#E7E5DE]">
-                <User className="w-3.5 h-3.5 text-[#77968A]" />
+            <div className="flex items-center gap-2 pl-2 border-l border-white/15">
+              <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#ECEBE4]">
+                <User className="w-3.5 h-3.5 text-[#7CE8DF]" />
                 <span className="font-semibold text-xs">{username || 'admin'}</span>
               </div>
               <button
@@ -160,7 +160,7 @@ export default function Sidebar() {
                   logout();
                   navigate('/login');
                 }}
-                className="p-1.5 text-[#9BA6A3] hover:text-[#D75C60] rounded-lg hover:bg-[#151B1F] transition-colors cursor-pointer"
+                className="btn-glass p-2 text-[#94A3B8] hover:text-[#FECACA] rounded-xl hover:bg-red-500/15 cursor-pointer"
                 title="Log Out Session"
               >
                 <LogOut className="w-4 h-4" />
@@ -170,7 +170,7 @@ export default function Sidebar() {
             {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 text-[#9BA6A3] hover:text-[#E7E5DE] rounded-lg hover:bg-[#151B1F] transition-colors cursor-pointer"
+              className="btn-glass md:hidden p-2 text-[#94A3B8] hover:text-[#ECEBE4] rounded-xl hover:bg-white/10 cursor-pointer"
               title="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -180,7 +180,7 @@ export default function Sidebar() {
 
         {/* Mobile Slide-Down Menu Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#28353D] bg-[#101316] px-4 py-3 space-y-1.5 animate-in slide-in-from-top-2 duration-150">
+          <div className="md:hidden border-t border-white/15 bg-[#0f172a]/90 backdrop-blur-xl px-4 py-3 space-y-1.5 animate-dropdown">
             {navItems.map(({ to, label, exact, icon: Icon }) => (
               <NavLink
                 key={to}
@@ -188,10 +188,10 @@ export default function Sidebar() {
                 end={exact}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `w-full px-3 py-2 text-xs font-medium rounded-lg transition-all flex items-center gap-2.5 ${
+                  `w-full px-3.5 py-2.5 text-xs font-medium rounded-xl transition-all flex items-center gap-2.5 ${
                     isActive
-                      ? 'text-[#48B9AD] font-semibold bg-[#1B2428] border border-[#28353D]'
-                      : 'text-[#9BA6A3] hover:text-[#E7E5DE] hover:bg-[#151B1F]'
+                      ? 'text-[#7CE8DF] font-semibold bg-white/10 border border-white/20'
+                      : 'text-[#94A3B8] hover:text-[#ECEBE4] hover:bg-white/[0.06]'
                   }`
                 }
               >
@@ -199,9 +199,9 @@ export default function Sidebar() {
                 <span>{label}</span>
               </NavLink>
             ))}
-            <div className="pt-2 mt-2 border-t border-[#28353D] flex items-center justify-between text-xs text-[#9BA6A3]">
+            <div className="pt-2 mt-2 border-t border-white/15 flex items-center justify-between text-xs text-[#94A3B8]">
               <span className="font-mono text-[11px]">{utcTime}</span>
-              <span className="font-semibold text-[#E7E5DE]">{username || 'admin'}</span>
+              <span className="font-semibold text-[#ECEBE4]">{username || 'admin'}</span>
             </div>
           </div>
         )}

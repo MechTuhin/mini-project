@@ -39,8 +39,15 @@ export default function App() {
     <AuthProvider>
       <ToastProvider>
         <BrowserRouter>
-          <div className="min-h-screen w-full bg-[#0B0E11] text-[#ECEBE4] font-sans antialiased selection:bg-[#48B9AD]/25 selection:text-[#7CE8DF]">
-            <main className="w-full min-h-screen">
+          <div className="relative min-h-screen w-full bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#0b1120] text-[#ECEBE4] font-sans antialiased selection:bg-[#48B9AD]/25 selection:text-[#7CE8DF]">
+            {/* Subtle Ambient Aurora Gradients */}
+            <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+              <div className="absolute -top-32 -left-24 w-[34rem] h-[34rem] rounded-full bg-sky-500/[0.06] blur-[120px]" />
+              <div className="absolute top-1/3 -right-28 w-[32rem] h-[32rem] rounded-full bg-purple-500/[0.05] blur-[130px]" />
+              <div className="absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] rounded-full bg-teal-400/[0.05] blur-[120px]" />
+            </div>
+
+            <main className="relative z-10 w-full min-h-screen">
               <Routes>
                 {/* Cinematic Scroll-Storytelling Entry */}
                 <Route path="/" element={<CinematicEntry />} />

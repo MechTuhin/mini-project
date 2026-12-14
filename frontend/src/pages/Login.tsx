@@ -44,51 +44,51 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center p-4 font-sans">
-      <div className="w-full max-w-md bg-[#151B1F] border border-[#28353D] rounded-2xl p-8 shadow-obsidianLg flex flex-col gap-6">
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 font-sans animate-fade-in">
+      <div className="w-full max-w-md glass-modal rounded-3xl p-8 flex flex-col gap-6 animate-scale-in">
         {/* Brand Stamp */}
         <div className="text-center">
-          <div className="w-12 h-12 rounded-xl bg-[#1B2428] border border-[#28353D] text-[#48B9AD] flex items-center justify-center mx-auto mb-3 shadow-obsidianSm">
+          <div className="w-12 h-12 rounded-2xl bg-white/[0.08] border border-white/15 text-[#7CE8DF] flex items-center justify-center mx-auto mb-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.22),0_0_20px_rgba(72,185,173,0.18)] backdrop-blur-md">
             <Shield className="w-6 h-6 stroke-[2.2]" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-[#E7E5DE] font-display">
+          <h1 className="text-xl font-bold tracking-tight text-[#ECEBE4] font-display">
             Sentinel // Obsidian Intelligence
           </h1>
-          <p className="text-xs text-[#9BA6A3] mt-1 font-mono">
+          <p className="text-xs text-[#94A3B8] mt-1.5 font-mono">
             Cryptographic Single-Device Session
           </p>
         </div>
 
         {error && (
-          <div className="p-3 rounded-lg bg-[#D75C60]/15 border border-[#D75C60]/30 text-xs text-[#D75C60] flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 flex-shrink-0" />
+          <div className="p-3.5 rounded-2xl bg-red-500/15 border border-red-400/35 backdrop-blur-md text-xs text-red-200 flex items-center gap-2.5 animate-fade-in">
+            <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-300" />
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4 text-xs font-mono">
           <div>
-            <label className="text-[#9BA6A3] font-medium block mb-1">
+            <label className="text-[#94A3B8] font-medium block mb-1.5 tracking-wide">
               Analyst Username
             </label>
             <input
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full bg-[#101316] border border-[#28353D] rounded-lg p-2.5 text-[#E7E5DE] text-xs focus:border-[#48B9AD] outline-none transition-colors"
+              className="glass-input w-full px-3.5 py-2.5 text-xs"
               required
             />
           </div>
 
           <div>
-            <label className="text-[#9BA6A3] font-medium block mb-1">
+            <label className="text-[#94A3B8] font-medium block mb-1.5 tracking-wide">
               Security Key / Password
             </label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#101316] border border-[#28353D] rounded-lg p-2.5 text-[#E7E5DE] text-xs focus:border-[#48B9AD] outline-none transition-colors"
+              className="glass-input w-full px-3.5 py-2.5 text-xs"
               required
             />
           </div>
@@ -96,22 +96,23 @@ export const Login: React.FC = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-[#48B9AD] hover:bg-[#3ca397] text-[#101316] font-semibold font-sans text-xs transition-all shadow-tealGlow cursor-pointer flex items-center justify-center gap-2"
+            className="btn-glass btn-glass-primary w-full py-3 rounded-2xl font-semibold font-sans text-xs cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
           >
+            {loading && <span className="w-3.5 h-3.5 glass-spinner" />}
             <span>{loading ? 'Authenticating...' : isRegister ? 'Register Identity' : 'Authenticate Session'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            {!loading && <ArrowRight className="w-3.5 h-3.5" />}
           </button>
         </form>
 
-        <div className="flex items-center justify-between pt-2 border-t border-[#28353D] text-[11px] text-[#9BA6A3] font-mono">
+        <div className="flex items-center justify-between pt-3 border-t border-white/15 text-[11px] text-[#94A3B8] font-mono">
           <button
             type="button"
             onClick={() => setIsRegister(!isRegister)}
-            className="hover:text-[#48B9AD] font-medium transition-colors cursor-pointer"
+            className="glass-link hover:text-[#7CE8DF] font-medium transition-colors cursor-pointer"
           >
             {isRegister ? '← Back to Login' : 'Register New Device'}
           </button>
-          <span className="text-[10px] text-[#657370] truncate max-w-[150px]">
+          <span className="text-[10px] text-[#94A3B8]/70 truncate max-w-[150px]">
             DevID: {deviceId ? deviceId.slice(0, 12) + '...' : 'calibrated'}
           </span>
         </div>
